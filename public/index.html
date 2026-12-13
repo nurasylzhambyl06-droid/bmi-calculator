@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>BMI Calculator</title>
+</head>
+
+<body>
+    <div class="container">
+        <h2>BMI Calculator</h2>
+        <p class="subtitle">Enter your weight and height</p>
+
+        <form action="/calculate-bmi" method="POST">
+            <label>
+                Weight (kg)
+                <input type="number" name="weight" placeholder="e.g. 70" step="any" min="0.1" required>
+            </label>
+
+            <label>
+                Height (m)
+                <input type="number" name="height" placeholder="e.g. 1.75" step="any" min="0.1" required>
+            </label>
+            <button type="submit">Calculate BMI</button>
+        </form>
+        <div class="classification">
+            <h3>BMI Classification</h3>
+            <div class="category-row underweight">
+                <span>Underweight</span>
+                <span>Below 18.5</span>
+            </div>
+            
+            <div class="category-row normal">
+                <span>Normal</span>
+                <span>18.5 – &lt;25</span>
+            </div>
+            
+            <div class="category-row overweight">
+                <span>Overweight</span>
+                <span>25 – &lt;30</span>
+            </div>
+            
+            <div class="category-row obese">
+                <span>Obese</span>
+                <span>30 and above</span>
+            </div>
+        </div>
+        
+        <p class="footer">Built with Node.js & Express</p>
+    </div>
+
+</body>
+</html>
