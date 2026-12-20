@@ -4,6 +4,9 @@ const bmiValue = document.querySelector('#bmi-value');
 const bmiCategory = document.querySelector('#bmi-category');
 const formError = document.querySelector('#form-error');
 const submitButton = form.querySelector('button');
+const heightInput = form.elements.height;
+const heightUnit = form.elements.heightUnit;
+const heightLabel = document.querySelector('#height-label');
 
 const categoryColors = {
     Underweight: 'underweight',
@@ -11,6 +14,14 @@ const categoryColors = {
     Overweight: 'overweight',
     Obese: 'obese'
 };
+
+function updateHeightField() {
+    heightLabel.textContent = 'Height (' + heightUnit.value + ')';
+    heightInput.placeholder = heightUnit.value === 'cm' ? 'e.g. 175' : 'e.g. 1.75';
+}
+
+heightUnit.addEventListener('change', updateHeightField);
+updateHeightField();
 
 form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -24,7 +35,8 @@ form.addEventListener('submit', async (event) => {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 weight: form.elements.weight.valueAsNumber,
-                height: form.elements.height.valueAsNumber
+                height: heightInput.valueAsNumber,
+                heightUnit: heightUnit.value
             })
         });
         const data = await response.json();

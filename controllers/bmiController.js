@@ -8,15 +8,28 @@ async function showForm(req, res) {
 }
 
 function calculate(req, res) {
-    const { weight, height } = req.body || {};
+    const { weight, height, heightUnit = 'm' } = req.body || {};
+
+    if (heightUnit !== 'm' && heightUnit !== 'cm') {
+        return res.status(400).json({ error: 'Choose meters (m) or centimeters (cm) for height.' });
+    }
 
     if (!isPositiveNumber(weight) || !isPositiveNumber(height)) {
         return res.status(400).json({
-            error: 'Enter a positive weight in kilograms and a positive height in meters.'
+            error: 'Enter a positive weight in kilograms and a positive height.'
         });
     }
 
-    const bmi = calculateBMI(Number(weight), Number(height));
+    let heightInMeters = Number(height);
+    if (heightUnit === 'cm') {
+        heightInMeters /= 100;
+    }
+
+    if (heightInMeters < 0.3 || heightInMeters > 3) {
+        return res.status(400).json({ error: 'Height must be between 0.3 and 3 meters (30 and 300 centimeters). Check the selected height unit.' });
+    }
+
+    const bmi = calculateBMI(Number(weight), heightInMeters);
     if (!Number.isFinite(bmi) || bmi <= 0) {
         return res.status(400).json({ error: 'These measurements are outside the supported range.' });
     }

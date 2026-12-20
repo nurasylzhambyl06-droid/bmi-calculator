@@ -42,18 +42,32 @@ label {
     margin-bottom: 18px;
 }
 
-input {
+.height-row {
+    display: flex;
+    gap: 12px;
+}
+
+.height-row label:first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+input,
+select {
     width: 100%;
     padding: 13px;
     margin-top: 8px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
     font-size: 16px;
+    font-family: inherit;
+    color: inherit;
     background: #f8fafc;
     outline: none;
 }
 
-input:focus {
+input:focus,
+select:focus {
     border-color: #3569ad;
     background: white;
 }

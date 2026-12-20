@@ -11,7 +11,7 @@
 <body>
     <div class="container">
         <h1>BMI Calculator</h1>
-        <p class="subtitle" id="height-hint">Enter height in meters, for example 1.75 m.</p>
+        <p class="subtitle">Enter your height in meters or centimeters.</p>
 
         <form action="/calculate-bmi" method="POST">
             <label>
@@ -19,10 +19,19 @@
                 <input type="number" name="weight" placeholder="e.g. 70" step="any" required>
             </label>
 
-            <label>
-                Height (m)
-                <input type="number" name="height" placeholder="e.g. 1.75" step="any" aria-describedby="height-hint" required>
-            </label>
+            <div class="height-row">
+                <label>
+                    <span id="height-label">Height (m)</span>
+                    <input type="number" name="height" placeholder="e.g. 1.75" step="any" required>
+                </label>
+                <label>
+                    Unit
+                    <select name="heightUnit">
+                        <option value="m" selected>Meters (m)</option>
+                        <option value="cm">Centimeters (cm)</option>
+                    </select>
+                </label>
+            </div>
             <button type="submit">Calculate BMI</button>
         </form>
         <div role="status">

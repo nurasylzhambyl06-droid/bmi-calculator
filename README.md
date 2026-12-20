@@ -1,6 +1,6 @@
 # BMI Calculator — Assignment 2
 
-This Express app calculates BMI from weight in kilograms and height in meters.
+This Express app calculates BMI from weight in kilograms and height in meters or centimeters. The form defaults to meters. Select centimeters to enter a value such as 175 cm instead of 1.75 m.
 
 ## Run locally
 
@@ -23,7 +23,8 @@ This Express app calculates BMI from weight in kilograms and height in meters.
 ## Routes
 
 - `GET /` returns the HTML form.
-- `POST /calculate-bmi` accepts JSON such as `{"weight":70,"height":1.75}` and returns `{"bmi":22.86,"category":"Normal weight"}`. URL-encoded form fields also work.
+- `POST /calculate-bmi` accepts `heightUnit` as `"m"` or `"cm"` and defaults to meters when the field is omitted. Both `{"weight":70,"height":1.75,"heightUnit":"m"}` and `{"weight":70,"height":175,"heightUnit":"cm"}` return `{"bmi":22.86,"category":"Normal weight"}`. URL-encoded form fields also work.
+- The controller divides centimeters by 100 before calculating BMI. Heights outside 0.3–3 m (30–300 cm) return HTTP 400.
 - Invalid requests return a JSON error with HTTP 400. Unknown routes return HTTP 404 and unexpected server errors return HTTP 500.
 
 The model classifies the full BMI value before rounding. The browser displays the rounded result with two decimal places, including any trailing zeros.
