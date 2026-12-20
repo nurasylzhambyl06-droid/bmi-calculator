@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+    <title>BMI Calculator</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1>BMI Calculator</h1>
+        <p class="subtitle" id="height-hint">Enter height in meters, for example 1.75 m.</p>
+
+        <form action="/calculate-bmi" method="POST">
+            <label>
+                Weight (kg)
+                <input type="number" name="weight" placeholder="e.g. 70" step="any" required>
+            </label>
+
+            <label>
+                Height (m)
+                <input type="number" name="height" placeholder="e.g. 1.75" step="any" aria-describedby="height-hint" required>
+            </label>
+            <button type="submit">Calculate BMI</button>
+        </form>
+        <div role="status">
+            <div class="result" id="result" hidden>
+                <p class="bmi-value" id="bmi-value"></p>
+                <p id="bmi-category"></p>
+            </div>
+        </div>
+        <p class="error" id="form-error" role="alert"></p>
+        <div class="classification">
+            <h2>BMI Classification</h2>
+            <div class="category-row underweight">
+                <span>Underweight</span>
+                <span>Below 18.5</span>
+            </div>
+            
+            <div class="category-row normal">
+                <span>Normal weight</span>
+                <span>18.5 – &lt;25</span>
+            </div>
+            
+            <div class="category-row overweight">
+                <span>Overweight</span>
+                <span>25 – &lt;30</span>
+            </div>
+            
+            <div class="category-row obese">
+                <span>Obese</span>
+                <span>30 and above</span>
+            </div>
+        </div>
+        
+    </div>
+
+</body>
+</html>

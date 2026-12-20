@@ -24,7 +24,7 @@ body {
     box-shadow: 0 8px 30px #24354e0d;
 }
 
-h2 {
+h1 {
     margin: 0;
     font-size: 26px;
 }
@@ -58,8 +58,7 @@ input:focus {
     background: white;
 }
 
-button,
-.button {
+button {
     display: block;
     width: 100%;
     padding: 14px;
@@ -69,12 +68,10 @@ button,
     color: white;
     font-size: 15px;
     text-align: center;
-    text-decoration: none;
     cursor: pointer;
 }
 
-button:hover,
-.button:hover {
+button:hover {
     background: #354d6e;
 }
 
@@ -85,14 +82,23 @@ button:hover,
     margin: 24px 0;
 }
 
-.result h1 {
-    font-size: 52px;
-    margin: 0;
-}
-
 .result p {
     font-weight: 600;
     margin: 8px 0 0;
+}
+
+.result .bmi-value {
+    font-size: 40px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.error {
+    color: #b91c1c;
+}
+
+.error:empty {
+    margin: 0;
 }
 
 .underweight {
@@ -115,21 +121,13 @@ button:hover,
     background: #fef2f2;
 }
 
-.measurements {
-    display: flex;
-    justify-content: space-between;
-    color: #64748b;
-    font-size: 14px;
-    margin-bottom: 20px;
-}
-
 .classification {
     margin-top: 26px;
     padding-top: 18px;
     border-top: 1px solid #e2e8f0;
 }
 
-.classification h3 {
+.classification h2 {
     font-size: 15px;
 }
 
@@ -140,13 +138,6 @@ button:hover,
     margin-bottom: 6px;
     border-radius: 6px;
     font-size: 13px;
-}
-
-.footer {
-    text-align: center;
-    color: #94a3b8;
-    font-size: 12px;
-    margin-top: 24px;
 }
 
 @media (max-width: 480px) {
